@@ -16,7 +16,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      # Das Android-SDK ist auf den GitHub-Runnern schon vorinstalliert, nur Lizenzen bestaetigen
+      - name: SDK-Lizenzen bestaetigen
+        run: yes | "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
         with:
